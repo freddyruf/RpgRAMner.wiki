@@ -1,27 +1,37 @@
-# Estendibilità
+# Funzionalità
 
-Il progetto è stato pensato per essere facile da estendere senza dover riscrivere codice esistente, seguendo soprattutto il principio Open/Closed di SOLID. Qui elenco i punti principali dove si possono aggiungere cose nuove.
+Qui sotto le funzionalità principali che sono state implementate nel progetto.
 
-## Nuove armi
+## Combattimento a turni
+Il gioco si basa su un sistema di combattimento 1v1 a turni. Il giocatore e l'NPC nemico si alternano: ad ogni turno si può scegliere se sparare o caricare un hack nella RAM. Il clock scandisce i tick e gestisce l'avanzamento dei turni.
 
-Per aggiungere un'arma nuova basta estendere la classe astratta `Arma` e implementare `calcolaDanno()` (e `copy()` per il Prototype). Non serve toccare `Pistola`, `Mitragliatrice` o il resto del codice che usa `Arma` — dato che tutto lavora con il tipo astratto, la nuova arma viene gestita automaticamente da `GestoreArmamento`, dalla UI di scelta armamento e dalla persistenza JSON (basta aggiungerla al catalogo).
+## Sistema di Hacking (RAM)
+Questa è la meccanica centrale del gioco. La RAM funziona come una coda dove vengono inseriti gli hack. Ogni hack ha una durata (in tick): viene messo in coda, e ad ogni tick il contatore della testa viene decrementato. Quando arriva a 0, l'hack viene estratto e i suoi effetti vengono applicati.
 
-## Nuovi effetti
+Gli effetti possono essere di vario tipo:
+- **Danno**: infligge danni al bersaglio
+- **Cura**: ripristina punti vita
+- **Reverse**: inverte l'ordine della coda nella RAM
+- **Sort**: riordina la coda secondo un criterio
 
-Gli hack applicano effetti tramite l'interfaccia `Effetto`. Per aggiungere un effetto nuovo (es. un effetto che paralizza il bersaglio per un turno) basta implementare l'interfaccia con `eseguiEffetto()`, `isConclusive()` e `copy()`. Il `PolymorphicAdapter` si occupa già di serializzarlo/deserializzarlo correttamente in JSON, purché il nome della classe segua la convenzione `Effetto<Nome>`.
+Questa meccanica aggiunge un aspetto strategico: bisogna decidere quando caricare un hack, quale caricare e su chi mirare, tenendo conto di cosa c'è già nella RAM.
 
-## Nuove strategie IA
+## Scelta dell'armamento
+Prima di ogni battaglia il giocatore può scegliere il proprio equipaggiamento dalla schermata di scelta armamento. Si selezionano le armi (pistola, mitragliatrice, ecc.) e gli hack da portare in battaglia. L'equipaggiamento scelto viene salvato in un file JSON.
 
-`StrategiaCombattimento` è l'interfaccia del pattern Strategy usata dagli NPC per decidere la mossa. Al momento c'è solo `StrategiaCasuale`, ma si possono aggiungere strategie più elaborate (es. una strategia aggressiva che spara sempre, o una difensiva che carica hack di cura quando la vita è bassa) semplicemente implementando l'interfaccia e assegnandola all'NPC. Non serve toccare la classe `NPC`.
+## IA nemica
+Gli NPC hanno una propria strategia di combattimento. Al momento è implementata una strategia casuale (`StrategiaCasuale`) che sceglie in modo random tra sparare e caricare un hack. Gli NPC possono anche effettuare attacchi a sorpresa con una certa probabilità. Il sistema è stato progettato con il pattern Strategy, quindi è facile aggiungere nuove strategie.
 
-## Nuovi tipi di combattimento
+## Persistenza JSON
+I dati del gioco (catalogo armi, catalogo hack, equipaggiamento scelto dal giocatore) vengono salvati e caricati in formato JSON tramite la libreria Gson. La serializzazione polimorfica è gestita da un adapter custom (`PolymorphicAdapter`) che permette di serializzare e deserializzare correttamente le sottoclassi.
 
-`SistemaCombattimento` è l'interfaccia che definisce le operazioni base di un combattimento (avanzare, controllare la vittoria, eseguire una mossa). L'unica implementazione attuale è `CombattimentoATurni`, pensata per lo scontro 1v1. In teoria si potrebbe implementare un `SistemaCombattimento` diverso per gestire, ad esempio, combattimenti di gruppo o battaglie a squadre, senza dover modificare `StatoBattaglia` o il resto del model.
+## Interfaccia grafica JavaFX
+L'interfaccia è composta da 3 schermate principali:
+1. **Schermata iniziale**: menu principale con le opzioni per iniziare la partita o andare alla scelta armamento
+2. **Scelta armamento**: selezione delle armi e degli hack
+3. **Battaglia**: la schermata di combattimento vera e propria, con visualizzazione della RAM, punti vita, e controlli per sparare/caricare hack
 
-## Nuove modalità di persistenza
+Le schermate sono gestite con file FXML e controller dedicati.
 
-`PersistenzaArmamento` e `CaricatoreCatalogo` sono interfacce, e le uniche implementazioni sono quelle JSON (`PersistenzaArmamentoJSON`, `PersistenzaCatalogoArmamentoJSON`). Se in futuro servisse salvare i dati in un altro formato (XML, database, o anche cloud), basterebbe scrivere una nuova implementazione di queste interfacce. `GestoreArmamento` e il resto dell'applicazione continuerebbero a funzionare senza modifiche, perché dipendono solo dalle interfacce e non dalle classi concrete.
-
-## Un'architettura pensata anche oltre JavaFX
-
-Un aspetto importante è che gran parte della logica (model e persistenza) non dipende da JavaFX. Le classi che rappresentano entità, azioni, effetti, RAM e sistema di combattimento sono indipendenti dall'interfaccia grafica: solo il package `controller.UI` e i file FXML sono legati a JavaFX. Questo vuol dire che, in teoria, si potrebbe costruire un'interfaccia diversa (una versione da riga di comando, o anche un'interfaccia web) riusando tutto il model e la persistenza così come sono, senza modificarli. Non è stato fatto in questo progetto, ma l'architettura a layer separati è stata pensata proprio per rendere possibile questo tipo di estensione in futuro.
+## Musica
+C'è un sottofondo musicale gestito dal `GestoreMusica` tramite la libreria JLayer per la riproduzione di file MP3.
