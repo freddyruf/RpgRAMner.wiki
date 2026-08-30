@@ -1,5 +1,3 @@
-# Uso dell'AI
-
 In questa pagina spiego in dettaglio come ho usato l'AI durante lo sviluppo del progetto, come richiesto dalla specifica del corso.
 
 ## Strumenti usati
