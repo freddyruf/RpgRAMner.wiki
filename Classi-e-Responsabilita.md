@@ -1,5 +1,3 @@
-# Classi e Responsabilità
-
 Qui sotto trovi tutte le classi e interfacce del progetto, raggruppate per package, con una breve descrizione di cosa fa ognuna.
 
 ---
