@@ -1,5 +1,3 @@
-# Persistenza
-
 In questa pagina spiego come vengono gestiti i dati nel progetto: cosa viene salvato, in che formato e come funziona la serializzazione.
 
 ## Organizzazione dei dati
