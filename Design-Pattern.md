@@ -1,5 +1,3 @@
-# Design Pattern
-
 Nel progetto sono stati utilizzati diversi design pattern. Qui spiego dove e perché sono stati applicati.
 
 ```mermaid
