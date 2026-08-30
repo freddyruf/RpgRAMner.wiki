@@ -45,3 +45,7 @@ Non ho mai copiato codice senza capirlo. Il flusso che ho seguito più o meno è
 5. Testare che funzionasse (con i test JUnit o eseguendo il gioco)
 
 Se qualcosa non mi convinceva o non capivo perché funzionava, ho chiesto ulteriori spiegazioni prima di tenerlo nel codice.
+
+## WIKI e README
+
+Anche durante la scrittura DELLA WIKI e del README sono stati usati strumenti AI per aiutarmi con la scrittura
