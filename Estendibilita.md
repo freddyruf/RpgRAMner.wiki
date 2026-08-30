@@ -6,6 +6,10 @@ Il progetto è stato pensato per essere facile da estendere senza dover riscrive
 
 Per aggiungere un'arma nuova basta estendere la classe astratta `Arma` e implementare `calcolaDanno()` (e `copy()` per il Prototype). Non serve toccare `Pistola`, `Mitragliatrice` o il resto del codice che usa `Arma` — dato che tutto lavora con il tipo astratto, la nuova arma viene gestita automaticamente da `GestoreArmamento`, dalla UI di scelta armamento e dalla persistenza JSON (basta aggiungerla al catalogo).
 
+## Nuove hack
+
+Per la creazione di nuove `Hack` Basta modificare il catalogo, specificando la giusta combinazione di `Effetti` si possono creare nuove hacks, modificando solo un file di persistenza, che nel caso il catalogo sia un file di "testo" come `JSON` o `XML`, può essere fatto senza avere capacita di programmazione(Quindi senza la creazione di nuove classi o modifiche alla persistenza)
+
 ## Nuovi effetti
 
 Gli hack applicano effetti tramite l'interfaccia `Effetto`. Per aggiungere un effetto nuovo (es. un effetto che paralizza il bersaglio per un turno) basta implementare l'interfaccia con `eseguiEffetto()`, `isConclusive()` e `copy()`. Il `PolymorphicAdapter` si occupa già di serializzarlo/deserializzarlo correttamente in JSON, purché il nome della classe segua la convenzione `Effetto<Nome>`.
