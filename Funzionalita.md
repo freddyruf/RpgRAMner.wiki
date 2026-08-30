@@ -1,5 +1,3 @@
-# Funzionalità
-
 Qui sotto le funzionalità principali che sono state implementate nel progetto.
 
 ## Combattimento a turni
