@@ -6,7 +6,7 @@ Qui sotto le funzionalità principali che sono state implementate nel progetto.
 Il gioco si basa su un sistema di combattimento 1v1 a turni. Il giocatore e l'NPC nemico si alternano: ad ogni turno si può scegliere se sparare o caricare un hack nella RAM. Il clock scandisce i tick e gestisce l'avanzamento dei turni.
 
 ## Sistema di Hacking (RAM)
-Questa è la meccanica centrale del gioco. La RAM funziona come una coda dove vengono inseriti gli hack. Ogni hack ha una durata (in tick): viene messo in coda, e ad ogni tick il contatore della testa viene decrementato. Quando arriva a 0, l'hack viene estratto e i suoi effetti vengono applicati.
+Questa è la meccanica centrale del gioco. La RAM funziona come una coda dove vengono inseriti gli hack. Ogni hack ha una durata (in tick): viene messo in coda, e ad ogni tick il contatore della testa viene decrementato. Le hack possono avere effetti a ogni tick o solo alla fine
 
 Gli effetti possono essere di vario tipo:
 - **Danno**: infligge danni al bersaglio
@@ -14,7 +14,7 @@ Gli effetti possono essere di vario tipo:
 - **Reverse**: inverte l'ordine della coda nella RAM
 - **Sort**: riordina la coda secondo un criterio
 
-Questa meccanica aggiunge un aspetto strategico: bisogna decidere quando caricare un hack, quale caricare e su chi mirare, tenendo conto di cosa c'è già nella RAM.
+Questa meccanica aggiunge un aspetto strategico: bisogna decidere quando caricare un hack, quale caricare e su chi mirare, tenendo conto di cosa c'è già nella RAM. Avendo effetti in tempo reale il tempo che il giocatore impegna per scegliere cosa fare cambia le sorti del gioco
 
 ## Scelta dell'armamento
 Prima di ogni battaglia il giocatore può scegliere il proprio equipaggiamento dalla schermata di scelta armamento. Si selezionano le armi (pistola, mitragliatrice, ecc.) e gli hack da portare in battaglia. L'equipaggiamento scelto viene salvato in un file JSON.
