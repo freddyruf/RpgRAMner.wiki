@@ -1,5 +1,3 @@
-# Architettura
-
 Il progetto segue il pattern **MVC** (Model-View-Controller) con un layer aggiuntivo per la persistenza dei dati. Qui spiego come è organizzato il tutto.
 
 ## Visione d'insieme
