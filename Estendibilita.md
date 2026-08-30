@@ -1,5 +1,3 @@
-# Estendibilità
-
 Il progetto è stato pensato per essere facile da estendere senza dover riscrivere codice esistente, seguendo soprattutto il principio Open/Closed di SOLID. Qui elenco i punti principali dove si possono aggiungere cose nuove.
 
 ## Nuove armi
