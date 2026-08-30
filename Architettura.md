@@ -38,7 +38,8 @@ flowchart LR
 I controller si dividono in due gruppi:
 
 **Controller UI** — gestiscono le schermate JavaFX:
-- `SchermataGenerica` è la classe astratta base che tutte le schermate estendono, con metodi comuni per il cambio scena
+- `SchermataGenerica` è la classe astratta base che tutte le schermate estendono
+- `SchermataGenericaJavaFX` è la classe che estende `SchermataGenerica` per implementarne le funzioni per JavaFX
 - `SchermataInizialeFXML`, `SceltaArmamentoFXML`, `SchermataBattagliaFXML` sono i controller specifici
 - `RamViewHelper` è una classe di supporto per la visualizzazione della RAM nella schermata di battaglia
 
