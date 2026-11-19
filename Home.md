@@ -14,7 +14,7 @@ RpgRAMner è un gioco di ruolo a turni sviluppato in Java con JavaFX per il cors
 - [Persistenza](Persistenza)
 - [Design Pattern](Design-Pattern)
 - [Estendibilità](Estendibilita)
-- [Uso dell'AI](Uso-AI)
+- [Uso dell'AI](Uso-dell'AI)
 
 ---
 

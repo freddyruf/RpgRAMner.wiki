@@ -3,7 +3,7 @@ Qui sotto trovi tutte le classi e interfacce del progetto, raggruppate per packa
 ---
 
 ## `App`
-Entry point dell'applicazione. Avvia JavaFX, crea la `SessionState`, inizializza il `GestoreArmamento` e il `GestoreMusica`, e carica la schermata iniziale.
+Entry point dell'applicazione. Avvia JavaFX, crea i gestori dell'equipaggiamento e della partita, inizializza `SessionState`, configura il combattimento e carica la schermata iniziale.
 
 ---
 
@@ -18,11 +18,19 @@ Entry point dell'applicazione. Avvia JavaFX, crea la `SessionState`, inizializza
 | `SchermataBattaglia` | interface | Definisce i metodi che una schermata di battaglia deve esporre (aggiornamento vita, vittoria, ecc.) |
 | `RamViewHelper` | class | Helper per la visualizzazione grafica della RAM nella schermata di battaglia |
 
+## controller
+
+| Classe/Interfaccia | Tipo | Responsabilità |
+|---|---|---|
+| `SessionState` | class | Contiene lo stato condiviso della sessione: sistema di combattimento, clock, gestore dell'equipaggiamento e gestore della partita |
+
 ## controller.logica
 
 | Classe | Responsabilità |
 |---|---|
 | `GestoreArmamento` | Carica i cataloghi di armi e hack, gestisce il salvataggio/caricamento dell'equipaggiamento scelto dal giocatore. Fa da tramite tra la UI e il layer di persistenza |
+| `GestoreEquipaggiamento` | Interfaccia che espone cataloghi, configurazione salvata e descrizioni degli oggetti alla UI |
+| `GestorePartita` | Prepara una nuova partita combinando equipaggiamento salvato, cataloghi e `GameFactory`, quindi configura il sistema di combattimento |
 | `GestoreMusica` | Gestisce la riproduzione della musica di sottofondo con JLayer |
 
 ---
@@ -228,7 +236,6 @@ classDiagram
 | `StatoBattaglia1v1` | class | Stato battaglia per il combattimento 1v1: contiene giocatore, avversario NPC e la RAM condivisa |
 | `CombattimentoListener` | interface | Pattern Observer: definisce i callback per gli eventi del combattimento (tick, vita aggiornata, vittoria, turno giocatore) |
 | `Clock` | class | Gestisce il timer del gioco. Chiama `onTick()` sul sistema di combattimento ad intervalli regolari su un thread separato |
-| `SessionState` | class | Contiene lo stato della sessione corrente: sistema di combattimento, clock, spazio RAM, gestore armamento |
 | `StatoTurni` | class | Traccia il numero di turni di alleati e nemici e gestisce l'avanzamento dei turni |
 
 ## model (root)
@@ -236,7 +243,8 @@ classDiagram
 | Classe | Responsabilità |
 |---|---|
 | `RAM` | La coda degli hack. Gestisce inserimento, rimozione, decremento dei tick, sort e reverse. È la struttura dati centrale della meccanica di gioco |
-| `GameFactory` | Factory per creare nuove partite. Crea il `CombattimentoATurni` e lo `StatoBattaglia1v1` con i parametri iniziali |
+| `GameFactory` | Factory configurabile per creare una partita. Imposta entità, equipaggiamento e stato della battaglia nel sistema di combattimento |
+| `RandomNumbersGenerator` | Isola la generazione di numeri casuali rendendola sostituibile nei test e utilizzabile dalla factory e dalle strategie |
 
 ## persistenza
 

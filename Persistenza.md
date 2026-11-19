@@ -32,9 +32,10 @@ Il `GsonProvider` crea un'istanza di Gson configurata con i `PolymorphicAdapter`
 Il flusso è questo:
 
 1. `PersistenzaCatalogoArmamentoJSON` legge i file JSON dei cataloghi e li deserializza nelle liste di `Arma` e `Hack`
-2. `GestoreArmamento` usa il catalogo per mostrare le opzioni nella UI
+2. `GestoreArmamento`, tramite l'interfaccia `GestoreEquipaggiamento`, usa il catalogo per mostrare le opzioni nella UI
 3. Quando il giocatore sceglie il suo equipaggiamento, `PersistenzaArmamentoJSON` lo salva in un file JSON
 4. Alla prossima partita, `PersistenzaArmamentoJSON` carica l'equipaggiamento salvato
+5. `GestorePartita` combina l'equipaggiamento salvato e i cataloghi con `GameFactory` per configurare il combattimento
 
 ## Diagramma classi persistenza
 
@@ -93,8 +94,22 @@ classDiagram
         +getHacksSalvati() ArrayList~Hack~
     }
 
+    class GestoreEquipaggiamento {
+        <<interface>>
+        +salva(ArrayList~String~) void
+        +getArmiSalvate() ArrayList~Arma~
+        +getHacksSalvati() ArrayList~Hack~
+        +getCatalogoArmi() ArrayList~Arma~
+        +getCatalogoHacks() ArrayList~Hack~
+    }
+
+    class GestorePartita {
+        +avviaPartita(SistemaCombattimento) void
+    }
+
     CaricatoreCatalogo <|.. PersistenzaCatalogoArmamentoJSON : implements
     PersistenzaArmamento <|.. PersistenzaArmamentoJSON : implements
+    GestoreEquipaggiamento <|.. GestoreArmamento : implements
     PersistenzaArmamentoJSON o-- CaricatoreCatalogo : usa
     PersistenzaArmamentoJSON ..> GsonProvider : usa
     PersistenzaCatalogoArmamentoJSON ..> GsonProvider : usa

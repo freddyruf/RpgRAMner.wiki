@@ -42,7 +42,9 @@ I controller si dividono in due gruppi:
 - `RamViewHelper` è una classe di supporto per la visualizzazione della RAM nella schermata di battaglia
 
 **Controller logica**:
-- `GestoreArmamento` si occupa di caricare i cataloghi e gestire il salvataggio dell'equipaggiamento scelto
+- `GestoreEquipaggiamento` è l'interfaccia che definisce le operazioni sull'equipaggiamento
+- `GestoreArmamento` implementa `GestoreEquipaggiamento`, carica i cataloghi e gestisce il salvataggio dell'equipaggiamento scelto
+- `GestorePartita` prepara una partita usando l'equipaggiamento salvato, i cataloghi e `GameFactory`
 - `GestoreMusica` gestisce la riproduzione della musica di sottofondo
 
 ## Model Layer
@@ -54,7 +56,10 @@ Qui c'è tutta la logica del gioco. È il layer più grosso e comprende:
 - Gli effetti degli hack
 - La `RAM` che funziona come coda per gli hack
 - L'IA nemica con le strategie di combattimento
-- `GameFactory` per creare nuove partite e `SessionState` per lo stato della sessione
+- `GameFactory` per configurare e creare nuove partite
+- `RandomNumbersGenerator` isola la generazione casuale usata dalla factory e dalle strategie
+
+Lo stato condiviso dalla navigazione tra le schermate (`SessionState`) si trova nel package `controller`: contiene il combattimento, il clock e i gestori dell'equipaggiamento e della partita.
 
 ## Persistenza Layer
 

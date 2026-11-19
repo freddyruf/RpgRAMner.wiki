@@ -70,7 +70,7 @@ Il metodo `copy()` è presente su `Entita`, `Arma`, `Hack`, `Effetto` e `StatoBa
 
 ## Factory
 
-`GameFactory` si occupa di creare le istanze per una nuova partita: crea il `CombattimentoATurni` e lo `StatoBattaglia1v1` con i parametri corretti. Centralizza la logica di creazione in un unico punto.
+`GameFactory` configura e crea una nuova partita. Riceve lo `StatoBattaglia`, può usare entità o equipaggiamenti predefiniti e cataloghi, crea copie profonde degli oggetti assegnati e collega lo stato al sistema di combattimento. Se il nemico non ha equipaggiamento impostato, arma e hack vengono scelti casualmente dai cataloghi.
 
 `GsonProvider` funziona come factory per le istanze di Gson configurate con gli adapter corretti.
 
