@@ -9,7 +9,7 @@ Non ho usato un solo strumento per tutto il progetto, ma un po' di cose diverse 
 
 ## Dove l'uso è stato più intenso
 
-Nel codice ho segnato direttamente con un commento Javadoc le classi dove il contributo dell'AI è stato più consistente, non solo di supporto. Sono due, entrambe nel package `persistenza`:
+Nel codice ho segnato direttamente con un commento Javadoc le classi dove il contributo dell'AI è stato più consistente, non solo di supporto. Sono due le principali, entrambe nel package `persistenza`:
 
 - **`PolymorphicAdapter`** — la classe che gestisce la serializzazione/deserializzazione polimorfica per Gson. È la parte più "ostica" del progetto dal punto di vista tecnico (reflection, generics, gestione dinamica dei tipi), e mi sono fatto aiutare parecchio a capire come strutturarla e a scriverla
 - **`GsonProvider`** — la classe che configura l'istanza di Gson con gli adapter registrati, strettamente legata alla precedente
@@ -18,7 +18,7 @@ Per queste due classi il contributo dell'AI è andato oltre il semplice supporto
 
 ## Test
 
-**Tutti i file di test** del progetto sono stati scritti con l'aiuto dell'AI. Per i test ho lavorato descrivendo cosa volevo verificare (i casi limite, i comportamenti attesi delle classi) e facendomi generare la struttura JUnit, che poi ho controllato e adattato dove serviva. Anche qui, ogni test è stato eseguito e verificato che passasse per il motivo giusto, non solo copiato e incollato.
+**Tutti i file di test** del progetto sono stati scritti con l'aiuto dell'AI. Per i test ho lavorato facendomi generare la struttura JUnit, che poi ho controllato e adattato dove serviva. Anche qui, ogni test è stato eseguito e verificato che passasse per il motivo giusto, non solo copiato e incollato.
 
 ## Il resto del codice
 
@@ -27,7 +27,7 @@ Per tutto il resto del progetto (entità, azioni, effetti, sistema di combattime
 - **Assistente di scrittura** — Copilot per velocizzare la scrittura mentre pensavo già alla soluzione
 - **Confronto sui principi SOLID** — per capire se una classe stava facendo troppe cose, se un'interfaccia aveva senso, se conveniva estrarre qualcosa
 - **Debugging** — quando un test falliva o il gioco si comportava in modo strano, ho chiesto aiuto per capire dove fosse il problema
-- **Comprensione di concetti** — chiarimenti su design pattern che non conoscevo bene prima di questo corso (es. Memento, Adapter)
+- **Design pattern** — La scoperta di design pattern è avvenuta grazie al AI, che mi ha fatto conoscere Factory, Listener e altri pattern
 - **Documentazione** — supporto nella stesura di README e Wiki
 
 Le scelte architetturali di fondo (come strutturare i package, quali pattern usare dove, come dividere le responsabilità tra le classi) sono state mie. L'AI ha aiutato a raffinarle e a discuterle, ma le decisioni sono state prese da me.
@@ -41,6 +41,7 @@ Non ho mai copiato codice senza capirlo. Il flusso che ho seguito più o meno è
 3. Leggere e capire il codice/la spiegazione ottenuta
 4. Adattarla al progetto (spesso il primo suggerimento non si integrava bene così com'era)
 5. Testare che funzionasse (con i test JUnit o eseguendo il gioco)
+6. Capire se posso migliorare di più e ripetere
 
 Se qualcosa non mi convinceva o non capivo perché funzionava, ho chiesto ulteriori spiegazioni prima di tenerlo nel codice.
 
